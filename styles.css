@@ -1,0 +1,725 @@
+/* =================================================================
+   GUAYTAM-GOTCHI — styles.css v2.0
+   Paleta: Volcán & Flora — modo oscuro volcánico
+   ================================================================= */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+
+/* ---- TOKENS ---- */
+:root {
+  --bg-void:     #070708;
+  --bg-surface:  #0f0f12;
+  --bg-raised:   #18181f;
+  --bg-card:     #202028;
+  --bg-danger:   #1e0f0f;
+
+  --fire:        #d95f1b;
+  --ember:       #e8a428;
+  --flora:       #2e8a50;
+  --flora-dim:   #1c5c34;
+  --ash:         #5c5856;
+  --ash-light:   #8a8480;
+  --fff:         #b87cc8;
+  --danger:      #be2e26;
+  --ice:         #4a9ddc;
+
+  --text:        #ece7df;
+  --text-dim:    #7a746e;
+  --text-muted:  #4a4642;
+
+  --border:      rgba(255,255,255,0.07);
+  --border-fire: rgba(217,95,27,0.28);
+  --border-flora:rgba(46,138,80,0.3);
+
+  --f-pixel: 'Press Start 2P', monospace;
+  --f-mono:  'IBM Plex Mono', monospace;
+  --f-ui:    'Chakra Petch', sans-serif;
+  --tamagotchi-bg: url("./assets/fondo-ambato.png");
+}
+
+/* ---- BASE ---- */
+body {
+  background-color: var(--bg-void);
+  background-image: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(217,95,27,0.06) 0%, transparent 60%);
+  color: var(--text);
+  font-family: var(--f-ui);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.75rem;
+}
+
+/* =============================================
+   MODAL DE BIENVENIDA
+   ============================================= */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(7,7,8,0.94);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem;
+  backdrop-filter: blur(6px);
+}
+.modal-content {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-fire);
+  max-width: 420px; width: 100%;
+  padding: 2.5rem 2rem 2rem;
+  position: relative;
+}
+.modal-content::before {
+  content: ''; position: absolute; top: -1px; left: -1px;
+  width: 22px; height: 22px;
+  border-top: 2px solid var(--fire); border-left: 2px solid var(--fire);
+}
+.modal-content::after {
+  content: ''; position: absolute; bottom: -1px; right: -1px;
+  width: 22px; height: 22px;
+  border-bottom: 2px solid var(--fire); border-right: 2px solid var(--fire);
+}
+.modal-volcano {
+  display: flex; justify-content: center; align-items: flex-end;
+  height: 56px; margin-bottom: 1.5rem; position: relative;
+}
+.mv-mountain {
+  width: 90px; height: 52px;
+  background: linear-gradient(to top, #4a1a08, #1a0800);
+  clip-path: polygon(18% 100%, 50% 2%, 82% 100%);
+  position: relative; z-index: 1;
+}
+.mv-crater {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 24px; height: 8px;
+  background: var(--fire); border-radius: 0 0 50% 50%;
+  opacity: 0.9; z-index: 2;
+}
+.mv-glow {
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 140px; height: 28px;
+  background: radial-gradient(ellipse, rgba(217,95,27,0.35) 0%, transparent 70%);
+}
+.modal-titulo {
+  font-family: var(--f-pixel);
+  font-size: clamp(1.1rem, 5vw, 1.5rem);
+  line-height: 1.5; text-align: center; color: var(--text);
+  letter-spacing: 0.06em; margin-bottom: 0.4rem;
+}
+.titulo-break { display: block; }
+.modal-version {
+  font-family: var(--f-mono); font-size: 0.6rem; color: var(--text-dim);
+  text-align: center; letter-spacing: 0.18em;
+  text-transform: uppercase; margin-bottom: 1.5rem;
+}
+.modal-sep {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--fire), transparent);
+  margin-bottom: 1.5rem;
+}
+.modal-pitch { font-size: 0.82rem; color: var(--text-dim); text-align: center; line-height: 1.65; margin-bottom: 1.5rem; }
+.modal-features { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+.modal-feat { display: flex; gap: 0.9rem; align-items: flex-start; }
+.feat-num { font-family: var(--f-mono); font-size: 0.65rem; color: var(--fire); flex-shrink: 0; margin-top: 3px; }
+.modal-feat p { font-size: 0.76rem; color: var(--text-dim); line-height: 1.65; }
+.modal-feat p strong { color: var(--text); }
+.btn-iniciar {
+  display: block; width: 100%; font-family: var(--f-pixel); font-size: 0.65rem;
+  letter-spacing: 0.1em; padding: 1rem;
+  background: transparent; border: 1px solid var(--fire); color: var(--fire);
+  cursor: pointer; transition: background 0.2s, color 0.2s;
+}
+.btn-iniciar:hover { background: var(--fire); color: var(--bg-void); }
+.btn-iniciar:active { transform: scale(0.98); }
+.modal-cerrando { animation: fadeOut 0.35s ease forwards; }
+@keyframes fadeOut { to { opacity: 0; pointer-events: none; visibility: hidden; } }
+
+/* =============================================
+   NOTIFICACION
+   ============================================= */
+.notificacion {
+  position: fixed; top: 1rem; right: 1rem; z-index: 999;
+  background: var(--bg-raised); border-left: 3px solid var(--fire);
+  padding: 0.7rem 1rem; font-family: var(--f-mono); font-size: 0.68rem;
+  line-height: 1.4; max-width: 260px;
+  opacity: 0; transform: translateX(16px);
+  transition: opacity 0.25s ease, transform 0.25s ease; pointer-events: none;
+}
+.notificacion.visible { opacity: 1; transform: translateX(0); }
+.notificacion-ceniza    { border-left-color: var(--ash-light); }
+.notificacion-temblor   { border-left-color: var(--ember); }
+.notificacion-evolucion { border-left-color: var(--ember); }
+.notificacion-resiliencia { border-left-color: var(--flora); }
+.notificacion-fff       { border-left-color: var(--fff); }
+.notificacion-economia  { border-left-color: var(--ember); }
+
+/* =============================================
+   MENUS (comida, juegos, panel juego)
+   ============================================= */
+.menu-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(7,7,8,0.93);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 1.5rem;
+  backdrop-filter: blur(4px);
+}
+.menu-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-fire);
+  width: 100%; max-width: 340px;
+  padding: 1.5rem;
+  position: relative;
+}
+.menu-box::before {
+  content:''; position:absolute; top:-1px; left:-1px;
+  width:16px; height:16px; border-top:2px solid var(--ember); border-left:2px solid var(--ember);
+}
+.menu-box::after {
+  content:''; position:absolute; bottom:-1px; right:-1px;
+  width:16px; height:16px; border-bottom:2px solid var(--ember); border-right:2px solid var(--ember);
+}
+.menu-titulo {
+  font-family: var(--f-pixel); font-size: 0.6rem;
+  letter-spacing: 0.1em; color: var(--ember);
+  margin-bottom: 1.2rem; text-align: center;
+}
+.menu-items { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+
+/* Comida */
+.btn-comida {
+  background: var(--bg-raised); border: 1px solid var(--border);
+  padding: 0.85rem 1rem; cursor: pointer;
+  display: flex; flex-direction: column; gap: 0.2rem;
+  text-align: left; transition: border-color 0.18s, background 0.18s;
+}
+.btn-comida:hover { border-color: var(--ember); background: var(--bg-card); }
+.comida-nombre { font-family: var(--f-ui); font-size: 0.88rem; font-weight: 600; color: var(--text); }
+.comida-efecto { font-family: var(--f-mono); font-size: 0.58rem; color: var(--text-dim); letter-spacing: 0.06em; }
+.comida-costo { font-family: var(--f-mono); font-size: 0.56rem; color: var(--ember); letter-spacing: 0.08em; }
+.btn-cerrar-menu {
+  display: block; width: 100%;
+  font-family: var(--f-mono); font-size: 0.62rem; letter-spacing: 0.12em;
+  padding: 0.6rem 2rem; background: transparent;
+  border: 1px solid var(--border); color: var(--text-dim);
+  cursor: pointer; transition: border-color 0.18s, color 0.18s;
+}
+.btn-cerrar-menu:hover { border-color: var(--danger); color: var(--danger); }
+
+/* Juegos */
+.juegos-grid { display: flex; flex-direction: column; gap: 0.6rem; }
+.btn-juego-item {
+  background: var(--bg-raised); border: 1px solid var(--border);
+  padding: 0.9rem 1rem; cursor: pointer;
+  display: grid; grid-template-columns: 2rem 1fr;
+  grid-template-rows: auto auto; gap: 0 0.6rem;
+  text-align: left; transition: border-color 0.2s, background 0.2s;
+  align-items: center;
+}
+.btn-juego-item:hover { border-color: var(--fff); background: var(--bg-card); }
+.juego-icono { font-size: 1.4rem; grid-row: 1 / 3; }
+.juego-nombre { font-family: var(--f-pixel); font-size: 0.48rem; letter-spacing: 0.08em; color: var(--text); }
+.juego-desc { font-family: var(--f-mono); font-size: 0.56rem; color: var(--text-dim); }
+
+/* Panel juego activo */
+.juego-box { width: min(95vw, 520px); max-width: 520px; }
+.juego-area { margin-bottom: 0.8rem; }
+.juego-area canvas { display: block; width: 100%; height: auto; }
+.juego-resultado {
+  text-align: center; padding: 1rem 0 0.5rem;
+  border-top: 1px solid var(--border);
+}
+.resultado-record {
+  font-family: var(--f-pixel); font-size: 0.5rem; color: var(--ember);
+  letter-spacing: 0.1em; margin-bottom: 0.5rem;
+  animation: barPulse 0.8s ease-in-out infinite;
+}
+.resultado-puntaje {
+  font-family: var(--f-pixel); font-size: 1.5rem; color: var(--ember);
+  margin-bottom: 0.5rem;
+}
+.resultado-puntaje span { font-size: 0.7rem; color: var(--text-dim); }
+.resultado-desc { font-family: var(--f-mono); font-size: 0.65rem; color: var(--text-dim); }
+
+/* =============================================
+   GAME WRAPPER
+   ============================================= */
+.game-wrapper { width: 100%; max-width: 400px; }
+
+.game-header {
+  padding: 0.9rem 0 0.7rem;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 0.3rem;
+  border-bottom: 1px solid var(--border); margin-bottom: 0.6rem;
+}
+.game-title { font-family: var(--f-pixel); font-size: clamp(0.65rem, 3vw, 0.85rem); letter-spacing: 0.12em; color: var(--text); }
+.game-region { font-family: var(--f-mono); font-size: 0.55rem; color: var(--text-dim); letter-spacing: 0.22em; text-transform: uppercase; }
+
+/* ---- INFO BAR ---- */
+.info-bar {
+  display: flex; align-items: stretch;
+  background: var(--bg-surface); border: 1px solid var(--border); margin-bottom: 0.6rem;
+}
+.info-item {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 0.55rem 0.25rem; gap: 0.25rem;
+}
+.info-label { font-family: var(--f-mono); font-size: 0.48rem; color: var(--text-muted); letter-spacing: 0.18em; text-transform: uppercase; }
+.info-valor { font-family: var(--f-ui); font-size: 0.58rem; font-weight: 700; color: var(--text); letter-spacing: 0.04em; text-align: center; line-height: 1.2; }
+.info-valor.mono { font-family: var(--f-mono); font-size: 0.78rem; font-weight: 500; }
+.etapa-texto { font-size: 0.48rem !important; }
+.info-divider { width: 1px; background: var(--border); align-self: stretch; flex-shrink: 0; }
+.info-estado.estado-tranquilo { color: var(--flora); }
+.info-estado.estado-filudo    { color: var(--ember); }
+.info-estado.estado-pasmado   { color: var(--danger); }
+.info-item-monedas .info-valor { color: var(--ember); font-weight: 700; }
+
+/* =============================================
+   PANTALLA DEL PERSONAJE — Fondo por etapa
+   ============================================= */
+.pantalla-personaje { margin-bottom: 0.6rem; }
+.screen-frame {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  position: relative; overflow: hidden;
+  aspect-ratio: 4 / 3;
+  isolation: isolate;
+  transition: background 0.8s ease, border-color 0.8s ease;
+}
+.screen-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--tamagotchi-bg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.42;
+  filter: saturate(1.08) contrast(1.05);
+  pointer-events: none;
+}
+.screen-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(7,7,8,0.2), rgba(7,7,8,0.52));
+  pointer-events: none;
+}
+
+/* ---- BG por etapa ---- */
+.bg-etapa-pepa {
+  background: radial-gradient(ellipse at center, #101a10 0%, #0a0f0a 60%, var(--bg-surface) 100%) !important;
+  border-color: rgba(46,138,80,0.25) !important;
+}
+.bg-etapa-guagua {
+  background: radial-gradient(ellipse at center, #1a1508 0%, #0f0d06 60%, var(--bg-surface) 100%) !important;
+  border-color: rgba(232,164,40,0.25) !important;
+}
+.bg-etapa-chanejo {
+  background: radial-gradient(ellipse at center, #1e0e06 0%, #130906 60%, var(--bg-surface) 100%) !important;
+  border-color: rgba(217,95,27,0.3) !important;
+}
+.bg-etapa-ilustre {
+  background: radial-gradient(ellipse at 50% 40%, #160d1e 0%, #0e0912 60%, var(--bg-surface) 100%) !important;
+  border-color: rgba(184,124,200,0.3) !important;
+}
+
+/* Scanlines */
+.screen-scanlines {
+  position: absolute; inset: 0; z-index: 4;
+  background: repeating-linear-gradient(to bottom, transparent 0px, transparent 3px, rgba(0,0,0,0.07) 3px, rgba(0,0,0,0.07) 4px);
+  pointer-events: none;
+}
+.screen-inner {
+  position: absolute; inset: 0; z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at center, var(--bg-raised) 0%, var(--bg-surface) 100%);
+  background: transparent;
+}
+
+/* Partículas */
+.particulas-container { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.particula-ceniza { position: absolute; top: -8px; background: var(--ash-light); border-radius: 50%; animation: partFall 2.5s ease-in forwards; }
+.particula-petalo { position: absolute; top: -8px; background: var(--fff); border-radius: 50%; animation: partFall 2.2s ease-in forwards; }
+@keyframes partFall {
+  0%   { opacity: 0.9; transform: translateX(0) rotate(0deg); }
+  100% { top: 110%; opacity: 0; transform: translateX(20px) rotate(360deg); }
+}
+
+/* =============================================
+   SKINS DE PERSONAJE
+   ============================================= */
+.personaje-container {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  z-index: 2; width: 100%; height: 100%;
+  position: absolute; inset: 0;
+}
+.personaje-art {
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  z-index: 5;
+}
+.suciedad-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.95);
+  mix-blend-mode: multiply;
+  transition: opacity 0.2s ease;
+  background:
+    radial-gradient(circle at 24% 36%, rgba(92,88,86,0.54) 0 8px, transparent 9px),
+    radial-gradient(circle at 64% 66%, rgba(76,72,70,0.48) 0 9px, transparent 10px),
+    radial-gradient(circle at 78% 30%, rgba(92,88,86,0.45) 0 7px, transparent 8px),
+    radial-gradient(circle at 37% 74%, rgba(76,72,70,0.42) 0 6px, transparent 7px);
+}
+.suciedad-overlay.visible {
+  opacity: 1;
+  animation: suciedadLatido 1.8s ease-in-out infinite;
+}
+.jabon-anim {
+  position: absolute;
+  top: 50%;
+  left: -64px;
+  transform: translateY(-50%) rotate(-18deg);
+  font-size: 1.4rem;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 8;
+}
+.jabon-anim.jabon-activo {
+  animation: pasarJabon 0.9s ease-in-out forwards;
+}
+.personaje-aura {
+  position: absolute; width: 140px; height: 140px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,160,48,0.14) 0%, transparent 65%);
+  animation: auraPulse 3s ease-in-out infinite; pointer-events: none;
+}
+.estado-pasmado .personaje-aura {
+  background: radial-gradient(circle, rgba(107,103,98,0.1) 0%, transparent 65%);
+  animation: none;
+}
+@keyframes auraPulse {
+  0%,100% { transform: scale(1);    opacity: 0.6; }
+  50%      { transform: scale(1.18); opacity: 1; }
+}
+
+.guaytambo-svg {
+  width: 124px; height: 136px;
+  object-fit: contain;
+  image-rendering: auto;
+  -webkit-user-drag: none;
+  user-select: none;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.55));
+  transition: filter 0.5s ease, opacity 0.4s ease, transform 0.4s ease;
+  position: absolute;
+}
+
+/* Skin visibility system */
+.skin-svg { transition: opacity 0.5s ease, transform 0.5s ease; }
+.skin-hidden { opacity: 0; transform: scale(0.85); pointer-events: none; }
+.skin-visible { opacity: 1; transform: scale(1); }
+
+/* ---- SVG states ---- */
+.svg-ojos, .svg-boca { transition: opacity 0.3s ease; }
+.svg-ojos-triste, .svg-ojos-pasmado { opacity: 0; }
+.svg-ojos-normal { opacity: 0; }
+.svg-boca-feliz  { opacity: 0; }
+.svg-boca-triste { opacity: 0; }
+.svg-ceniza-overlay { opacity: 0; transition: opacity 0.5s ease; }
+.svg-mejillas { opacity: 0; transition: opacity 0.4s ease; }
+.svg-plant { transition: opacity 0.5s ease; }
+.svg-cuerpo { transition: fill 0.5s ease; }
+.svg-cuerpo-spike { transition: fill 0.5s ease; }
+
+/* ---- ESTADO TRANQUILO ---- */
+.estado-tranquilo .guaytambo-svg { animation: flotar 3s ease-in-out infinite; }
+.estado-tranquilo .svg-cuerpo { fill: #c8a030; }
+.estado-tranquilo .svg-cuerpo-spike { fill: #b8781a; }
+.estado-tranquilo .svg-ojos-normal { opacity: 1; }
+.estado-tranquilo .svg-boca-feliz  { opacity: 1; }
+.estado-tranquilo .svg-mejillas    { opacity: 0.28; }
+
+/* Tints de cuerpo por etapa + estado */
+.bg-etapa-pepa    .estado-tranquilo .svg-cuerpo { fill: #8ab840; }
+.bg-etapa-guagua  .estado-tranquilo .svg-cuerpo { fill: #c8a030; }
+.bg-etapa-chanejo .estado-tranquilo .svg-cuerpo { fill: #d06820; }
+.bg-etapa-ilustre .estado-tranquilo .svg-cuerpo { fill: #d4942a; }
+
+/* ---- ESTADO FILUDO ---- */
+.estado-filudo .guaytambo-svg { animation: temblar 1s ease-in-out infinite; }
+.estado-filudo .svg-cuerpo      { fill: #9a7018; }
+.estado-filudo .svg-cuerpo-spike { fill: #885010; }
+.estado-filudo .svg-ojos-triste { opacity: 1; }
+.estado-filudo .svg-boca-triste { opacity: 1; }
+
+/* ---- ESTADO PASMADO ---- */
+.estado-pasmado .guaytambo-svg { animation: none; filter: grayscale(0.5) drop-shadow(0 10px 20px rgba(0,0,0,0.55)); }
+.estado-pasmado .svg-cuerpo         { fill: #7a7470; }
+.estado-pasmado .svg-cuerpo-spike   { fill: #6a6460; }
+.estado-pasmado .svg-ojos-pasmado   { opacity: 1; }
+.estado-pasmado .svg-ceniza-overlay { opacity: 0.52; }
+.estado-pasmado .svg-plant          { opacity: 0.25; }
+
+@keyframes flotar {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-9px); }
+}
+@keyframes temblar {
+  0%,100% { transform: translateX(0); }
+  25%      { transform: translateX(-3px); }
+  75%      { transform: translateX(3px); }
+}
+
+.mensaje-estado {
+  font-family: var(--f-mono); font-size: 0.58rem; color: var(--text-dim);
+  letter-spacing: 0.1em; text-align: center;
+  position: relative; z-index: 5; margin-top: 6px;
+}
+
+/* =============================================
+   BARRAS DE ESTADO
+   ============================================= */
+.status-section { margin-bottom: 0.6rem; }
+.status-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+.status-item {
+  background: var(--bg-surface); border: 1px solid var(--border);
+  padding: 0.55rem 0.7rem; transition: border-color 0.3s ease;
+}
+.status-label-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.4rem; }
+.status-nombre { font-family: var(--f-mono); font-size: 0.52rem; color: var(--text-dim); letter-spacing: 0.14em; }
+.status-valor  { font-family: var(--f-mono); font-size: 0.82rem; font-weight: 600; color: var(--text); }
+.status-bar-bg  { width: 100%; height: 3px; background: var(--bg-card); overflow: hidden; }
+.status-bar-fill { height: 100%; background: var(--flora); transition: width 0.45s ease, background-color 0.45s ease; }
+.nivel-alto    .status-bar-fill { background: var(--flora); }
+.nivel-medio   .status-bar-fill { background: var(--ember); }
+.nivel-bajo    .status-bar-fill { background: var(--fire); }
+.nivel-critico .status-bar-fill { background: var(--danger); animation: barPulse 0.75s ease-in-out infinite; }
+.nivel-critico { border-color: rgba(190,46,38,0.25); }
+.bar-fff { background: var(--fff) !important; }
+@keyframes barPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+/* =============================================
+   BOTONES DE ACCIÓN
+   ============================================= */
+.acciones-section { margin-bottom: 0.6rem; }
+.acciones-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.45rem; }
+
+.btn-accion {
+  background: var(--bg-surface); border: 1px solid var(--border);
+  padding: 0.85rem 0.4rem; cursor: pointer;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 0.3rem;
+  position: relative; overflow: hidden;
+  transition: border-color 0.2s;
+}
+.btn-accion::before {
+  content: ''; position: absolute; inset: 0;
+  transform: translateY(100%); transition: transform 0.22s ease; z-index: 0;
+}
+.btn-accion:active { transform: scale(0.97); }
+.btn-icono-accion { font-size: 1.2rem; position: relative; z-index: 1; }
+.btn-accion .btn-label {
+  position: relative; z-index: 1; font-family: var(--f-pixel);
+  font-size: 0.42rem; letter-spacing: 0.06em; color: var(--text);
+  transition: color 0.18s; text-align: center; line-height: 1.5;
+}
+
+/* Colores individuales por acción */
+.btn-accion-alimentar::before { background: var(--ember); }
+.btn-accion-alimentar:hover   { border-color: var(--ember); }
+.btn-accion-alimentar:hover::before { transform: translateY(0); }
+.btn-accion-alimentar:hover .btn-label { color: var(--bg-void); }
+
+.btn-accion-jugar::before { background: var(--fff); }
+.btn-accion-jugar:hover   { border-color: var(--fff); }
+.btn-accion-jugar:hover::before { transform: translateY(0); }
+.btn-accion-jugar:hover .btn-label { color: var(--bg-void); }
+
+.btn-accion-lustrar::before { background: var(--flora); }
+.btn-accion-lustrar:hover   { border-color: var(--flora); }
+.btn-accion-lustrar:hover::before { transform: translateY(0); }
+.btn-accion-lustrar:hover .btn-label { color: var(--bg-void); }
+
+.btn-accion-limpiar::before { background: var(--ice); }
+.btn-accion-limpiar:hover   { border-color: var(--ice); }
+.btn-accion-limpiar:hover::before { transform: translateY(0); }
+.btn-accion-limpiar:hover .btn-label { color: var(--bg-void); }
+
+.acciones-bloqueadas { opacity: 0.25; pointer-events: none; filter: grayscale(1); }
+
+/* =============================================
+   SECCIÓN MINGA COMUNITARIA
+   ============================================= */
+.seccion-minga {
+  padding: 1rem; background: var(--bg-danger);
+  border: 1px solid rgba(190,46,38,0.28);
+}
+.minga-alerta { display: flex; gap: 0.8rem; align-items: flex-start; margin-bottom: 1rem; }
+.minga-indicador {
+  width: 8px; height: 8px; background: var(--danger); border-radius: 50%;
+  flex-shrink: 0; margin-top: 4px; animation: parpadear 1s step-end infinite;
+}
+@keyframes parpadear { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+.minga-texto strong { font-family: var(--f-mono); font-size: 0.58rem; color: var(--danger); letter-spacing: 0.1em; display: block; margin-bottom: 0.35rem; }
+.minga-texto p { font-size: 0.7rem; color: var(--text-dim); line-height: 1.55; }
+.minga-progreso-wrap { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.75rem; }
+.minga-barra-bg { flex: 1; height: 4px; background: var(--bg-card); overflow: hidden; }
+.minga-barra-fill { height: 100%; background: var(--flora); transition: width 0.18s ease; }
+.minga-contador { font-family: var(--f-mono); font-size: 0.58rem; color: var(--text-dim); white-space: nowrap; }
+.btn-minga {
+  display: block; width: 100%; font-family: var(--f-pixel); font-size: 0.48rem;
+  letter-spacing: 0.08em; padding: 0.9rem; background: transparent;
+  border: 1px solid var(--flora); color: var(--flora);
+  cursor: pointer; transition: background 0.2s, color 0.2s;
+}
+.btn-minga:hover { background: var(--flora); color: var(--bg-void); }
+.minga-vibrar { animation: vibrar 0.14s ease-in-out; }
+@keyframes vibrar { 0%,100% { transform: scale(1); } 50% { transform: scale(0.96); } }
+
+/* =============================================
+   FOOTER
+   ============================================= */
+.game-footer { padding: 0.7rem 0 0.4rem; border-top: 1px solid var(--border); text-align: center; }
+.game-footer p { font-family: var(--f-mono); font-size: 0.52rem; color: var(--text-muted); letter-spacing: 0.22em; text-transform: uppercase; }
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 640px) {
+  .game-wrapper { max-width: 100%; }
+  .acciones-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .btn-accion { min-height: 72px; }
+  .menu-box { max-width: 94vw; }
+  .juego-box { width: min(98vw, 460px); }
+  .guaytambo-svg { width: min(40vw, 148px); height: min(44vw, 160px); }
+  .notificacion { left: 0.6rem; right: 0.6rem; max-width: none; }
+}
+@media (max-width: 380px) {
+  body { padding: 0.4rem; }
+  .acciones-grid, .status-grid { gap: 0.3rem; }
+  .btn-accion { padding: 0.7rem 0.3rem; }
+  .status-item { padding: 0.45rem 0.55rem; }
+  .menu-box { padding: 1.2rem 1rem; }
+}
+@media (min-width: 768px) {
+  body { justify-content: center; align-items: center; padding: 2rem; }
+  .game-wrapper {
+    background: var(--bg-surface); border: 1px solid var(--border-fire);
+    padding: 1.5rem; position: relative;
+  }
+  .game-wrapper::before {
+    content: ''; position: absolute; top: -1px; left: -1px;
+    width: 24px; height: 24px; border-top: 2px solid var(--fire); border-left: 2px solid var(--fire);
+  }
+  .game-wrapper::after {
+    content: ''; position: absolute; bottom: -1px; right: -1px;
+    width: 24px; height: 24px; border-bottom: 2px solid var(--fire); border-right: 2px solid var(--fire);
+  }
+}
+
+[hidden] { display: none !important; }
+
+/* =============================================
+   1. CORRECCIÓN POSICIÓN DEL MENSAJE
+   ============================================= */
+.personaje-container {
+  position: relative; /* Asegura que el texto se posicione relativo a la caja */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.mensaje-estado {
+  position: absolute;
+  bottom: -28px; /* Lo empuja hacia abajo, fuera del SVG */
+  left: 0;
+  width: 100%;
+  text-align: center;
+  margin: 0;
+}
+@media (max-width: 640px) {
+  .mensaje-estado {
+    bottom: -22px;
+    font-size: 0.52rem;
+    letter-spacing: 0.06em;
+  }
+}
+
+/* =============================================
+   2. ANIMACIONES DEL GUAYTAMBO
+   ============================================= */
+/* Comer: Pequeño salto y boca abriéndose */
+.anim-comer { animation: rebotarPersonaje 0.4s ease-in-out 3; }
+.anim-comer .svg-boca { 
+  transform-origin: center; 
+  animation: abreBoca 0.4s ease-in-out 3; 
+}
+@keyframes rebotarPersonaje {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.95) scaleX(1.03); }
+}
+@keyframes abreBoca { 
+  50% { transform: scaleY(2.2) scaleX(0.8) translateY(-2px); } 
+}
+
+/* Lustrar: Brillo intenso (shimmer) */
+.anim-lustrar { animation: shimmer 0.8s ease-in-out; }
+@keyframes shimmer { 
+  0%, 100% { filter: brightness(1) drop-shadow(0 0 0px transparent); }
+  50% { filter: brightness(1.6) drop-shadow(0 0 15px rgba(255,255,255,0.8)); } 
+}
+
+/* Limpiar: pulido suave */
+.anim-limpiar { animation: limpiarPulse 0.9s ease-in-out; }
+@keyframes limpiarPulse {
+  0%, 100% { filter: brightness(1) saturate(1); }
+  50% { filter: brightness(1.25) saturate(1.1); }
+}
+
+/* Jugar: Salto de felicidad */
+.anim-jugar { animation: saltoFeliz 0.5s ease 2; }
+@keyframes saltoFeliz {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-18px) scale(1.05, 0.95); }
+}
+
+/* Evolución: Destello tipo explosión */
+.anim-evolucion { animation: destelloEvolucion 1.2s ease-out; }
+@keyframes destelloEvolucion {
+  0% { filter: brightness(1) drop-shadow(0 0 0 white); transform: scale(1); }
+  30% { filter: brightness(3) drop-shadow(0 0 40px white); transform: scale(1.25); }
+  100% { filter: brightness(1) drop-shadow(0 0 0 white); transform: scale(1); }
+}
+@keyframes suciedadLatido {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.95) rotate(-1deg); opacity: 0.55; }
+  50% { transform: translate(-50%, -50%) scale(1.03) rotate(1deg); opacity: 0.9; }
+}
+@keyframes pasarJabon {
+  0% {
+    opacity: 0;
+    left: -64px;
+    transform: translateY(-50%) rotate(-28deg) scale(0.9);
+  }
+  15% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(-54%) rotate(8deg) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    left: calc(100% + 16px);
+    transform: translateY(-46%) rotate(24deg) scale(0.9);
+  }
+}

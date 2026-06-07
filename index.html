@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guaytam-gotchi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IBM+Plex+Mono:wght@400;500;600&family=Chakra+Petch:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- MODAL DE BIENVENIDA -->
+  <div id="modal-bienvenida" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-content">
+      <div class="modal-volcano" aria-hidden="true">
+        <div class="mv-mountain"></div>
+        <div class="mv-crater"></div>
+        <div class="mv-glow"></div>
+      </div>
+      <h1 id="modal-titulo" class="modal-titulo">GUAYTAM<span class="titulo-break">GOTCHI</span></h1>
+      <p class="modal-version">v2.0 &mdash; Ambato, Tungurahua</p>
+      <div class="modal-sep"></div>
+      <p class="modal-pitch">Un homenaje a la tierra que florece bajo las cenizas.</p>
+      <div class="modal-features">
+        <div class="modal-feat">
+          <span class="feat-num">01</span>
+          <p>Cuida a tu <strong>Guaytambo</strong> desde semilla hasta ilustre. Cada etapa trae una nueva forma y personalidad.</p>
+        </div>
+        <div class="modal-feat">
+          <span class="feat-num">02</span>
+          <p><strong>Juega mini-juegos</strong> ambateños: atrapa frutas, esquiva ceniza del Tungurahua, memoria de la Fiesta FFF, lanza rosas y recrea la receta ambateña.</p>
+        </div>
+        <div class="modal-feat">
+          <span class="feat-num">03</span>
+          <p>Cuando la <strong>Mama Tungurahua</strong> ruge, solo la <strong>Minga Comunitaria</strong> puede devolver la vida al Guaytambo.</p>
+        </div>
+      </div>
+      <button id="btn-iniciar" class="btn-iniciar">INICIAR JUEGO</button>
+    </div>
+  </div>
+
+  <!-- NOTIFICACION -->
+  <div id="notificacion-evento" class="notificacion" aria-live="assertive" role="alert">
+    <span id="notificacion-texto"></span>
+  </div>
+
+  <!-- MENU DE COMIDA -->
+  <div id="menu-comida" class="menu-overlay" hidden role="dialog" aria-label="Menú ambateño">
+    <div class="menu-box">
+      <h3 class="menu-titulo">MENÚ AMBATEÑO</h3>
+      <div class="menu-items">
+        <button class="btn-comida" data-alimento="pan_atocha" data-costo="8">
+          <span class="comida-nombre">🍞 Pan de Atocha</span>
+          <span class="comida-efecto">+20 FILO · +10 ALTIVEZ</span>
+          <span class="comida-costo">COSTO: 8 🪙</span>
+        </button>
+        <button class="btn-comida" data-alimento="llapingacho" data-costo="14">
+          <span class="comida-nombre">🥔 Llapingacho</span>
+          <span class="comida-efecto">+100 FILO · −20 LUSTRE</span>
+          <span class="comida-costo">COSTO: 14 🪙</span>
+        </button>
+        <button class="btn-comida" data-alimento="gallina_pinllo" data-costo="11">
+          <span class="comida-nombre">🍗 Gallina de Pinllo</span>
+          <span class="comida-efecto">+50 FILO · +30 ALTIVEZ</span>
+          <span class="comida-costo">COSTO: 11 🪙</span>
+        </button>
+      </div>
+      <button id="btn-cerrar-menu" class="btn-cerrar-menu">CERRAR</button>
+    </div>
+  </div>
+
+  <!-- MENU DE JUEGOS -->
+  <div id="menu-juegos" class="menu-overlay" hidden role="dialog" aria-label="Mini-juegos">
+    <div class="menu-box">
+      <h3 class="menu-titulo">PLAZA DE JUEGOS</h3>
+      <div class="menu-items juegos-grid">
+        <button class="btn-juego-item" data-juego="frutas">
+          <span class="juego-icono">🍑</span>
+          <span class="juego-nombre">ATRAPA FRUTAS</span>
+          <span class="juego-desc">Coge las frutas, evita las cenizas</span>
+        </button>
+        <button class="btn-juego-item" data-juego="ceniza">
+          <span class="juego-icono">🌋</span>
+          <span class="juego-nombre">ESQUIVA CENIZA</span>
+          <span class="juego-desc">Sobrevive al Tungurahua · 3 vidas</span>
+        </button>
+        <button class="btn-juego-item" data-juego="memoria">
+          <span class="juego-icono">🌸</span>
+          <span class="juego-nombre">MEMORIA FFF</span>
+          <span class="juego-desc">Halla las parejas de flores</span>
+        </button>
+        <button class="btn-juego-item" data-juego="rosas">
+          <span class="juego-icono">🌹</span>
+          <span class="juego-nombre">LANZA ROSAS</span>
+          <span class="juego-desc">Llena los canastos de flores</span>
+        </button>
+        <button class="btn-juego-item" data-juego="secuencia">
+          <span class="juego-icono">🍞</span>
+          <span class="juego-nombre">RECETA AMBATEÑA</span>
+          <span class="juego-desc">Repite la secuencia de ingredientes</span>
+        </button>
+      </div>
+      <button id="btn-cerrar-juegos" class="btn-cerrar-menu">CERRAR</button>
+    </div>
+  </div>
+
+  <!-- PANEL DE JUEGO ACTIVO -->
+  <div id="juego-panel" class="menu-overlay" hidden role="dialog" aria-label="Mini-juego activo">
+    <div class="menu-box juego-box">
+      <h3 class="menu-titulo" id="juego-titulo">MINI-JUEGO</h3>
+      <div id="juego-area" class="juego-area"></div>
+      <div id="juego-resultado" class="juego-resultado" hidden></div>
+      <button id="btn-cerrar-juego" class="btn-cerrar-menu" hidden>CONTINUAR</button>
+    </div>
+  </div>
+
+  <!-- MAIN GAME -->
+  <main class="game-wrapper" id="game-wrapper">
+
+    <header class="game-header">
+      <h1 class="game-title">GUAYTAM-GOTCHI</h1>
+      <span class="game-region">Ambato &middot; Tungurahua &middot; Ecuador</span>
+    </header>
+
+    <!-- BARRA DE INFO -->
+    <div class="info-bar">
+      <div class="info-item">
+        <span class="info-label">ETAPA</span>
+        <span id="etapa-nombre" class="info-valor etapa-texto">PEPA DE FICOA</span>
+      </div>
+      <div class="info-divider"></div>
+      <div class="info-item">
+        <span class="info-label">TICK</span>
+        <span id="edad-valor" class="info-valor mono">000</span>
+      </div>
+      <div class="info-divider"></div>
+      <div class="info-item">
+        <span class="info-label">ESTADO</span>
+        <span id="estado-nombre" class="info-valor info-estado estado-tranquilo">TRANQUILO</span>
+      </div>
+      <div class="info-divider"></div>
+      <div class="info-item info-item-monedas">
+        <span class="info-label">MONEDAS</span>
+        <span id="val-monedas" class="info-valor mono">000</span>
+      </div>
+    </div>
+
+    <!-- PANTALLA DEL PERSONAJE -->
+    <section class="pantalla-personaje" aria-label="Pantalla del Guaytambo">
+      <div class="screen-frame bg-etapa-pepa">
+        <div class="screen-scanlines" aria-hidden="true"></div>
+        <div class="screen-inner">
+
+          <div id="ash-particles" class="particulas-container" aria-hidden="true"></div>
+
+          <div id="personaje-container" class="personaje-container">
+            <div id="personaje-art" class="personaje-art estado-tranquilo">
+              <div class="personaje-aura" id="personaje-aura" aria-hidden="true"></div>
+
+              <!-- ====== SKIN 1: PEPA DE FICOA ====== -->
+              <img
+                id="skin-pepa"
+                class="guaytambo-svg skin-svg skin-visible"
+                src="./assets/pepa-de-ficoa.png"
+                alt="Pepa de Ficoa"
+                draggable="false"
+              />
+
+              <!-- ====== SKIN 2: GUAYTAMBITO GUAGUA ====== -->
+              <img
+                id="skin-guagua"
+                class="guaytambo-svg skin-svg skin-hidden"
+                src="./assets/Guaytambito-guagua.png"
+                alt="Guaytambito Guagua"
+                draggable="false"
+              />
+
+              <!-- ====== SKIN 3: CHANEJO REBELDE ====== -->
+              <img
+                id="skin-chanejo"
+                class="guaytambo-svg skin-svg skin-hidden"
+                src="./assets/Chanejo-rebelde.png"
+                alt="Chanejo Rebelde"
+                draggable="false"
+              />
+
+              <!-- ====== SKIN 4: GUAYTAMBO ILUSTRE ====== -->
+              <img
+                id="skin-ilustre"
+                class="guaytambo-svg skin-svg skin-hidden"
+                src="./assets/Guaytambo-ilustre.png"
+                alt="Guaytambo Ilustre"
+                draggable="false"
+              />
+
+            </div>
+            <div id="suciedad-overlay" class="suciedad-overlay" aria-hidden="true"></div>
+            <div id="jabon-anim" class="jabon-anim" aria-hidden="true">🧼</div>
+            <p id="mensaje-estado" class="mensaje-estado">Estoy bien.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BARRAS DE ESTADO -->
+    <section class="status-section" aria-label="Métricas del Guaytambo">
+      <div class="status-grid">
+        <div class="status-item nivel-alto" id="status-filo">
+          <div class="status-label-row">
+            <span class="status-nombre">FILO</span>
+            <span class="status-valor" id="val-filo">100</span>
+          </div>
+          <div class="status-bar-bg" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Filo">
+            <div class="status-bar-fill" id="bar-filo" style="width:100%"></div>
+          </div>
+        </div>
+        <div class="status-item nivel-alto" id="status-lustre">
+          <div class="status-label-row">
+            <span class="status-nombre">LUSTRE</span>
+            <span class="status-valor" id="val-lustre">100</span>
+          </div>
+          <div class="status-bar-bg" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Lustre">
+            <div class="status-bar-fill" id="bar-lustre" style="width:100%"></div>
+          </div>
+        </div>
+        <div class="status-item nivel-alto" id="status-altivez">
+          <div class="status-label-row">
+            <span class="status-nombre">ALTIVEZ</span>
+            <span class="status-valor" id="val-altivez">100</span>
+          </div>
+          <div class="status-bar-bg" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Altivez">
+            <div class="status-bar-fill" id="bar-altivez" style="width:100%"></div>
+          </div>
+        </div>
+        <div class="status-item nivel-alto" id="status-espiritu">
+          <div class="status-label-row">
+            <span class="status-nombre">ESP. FFF</span>
+            <span class="status-valor" id="val-espiritu">100</span>
+          </div>
+          <div class="status-bar-bg" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Espíritu FFF">
+            <div class="status-bar-fill bar-fff" id="bar-espiritu" style="width:100%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCIONES -->
+    <section class="acciones-section" aria-label="Acciones">
+      <div class="acciones-grid" id="acciones-normales">
+        <button class="btn-accion btn-accion-alimentar" id="btn-alimentar" aria-label="Alimentar al Guaytambo">
+          <span class="btn-icono-accion">🍽</span>
+          <span class="btn-label">ALIMENTAR</span>
+        </button>
+        <button class="btn-accion btn-accion-jugar" id="btn-jugar" aria-label="Mini-juegos de Ambato">
+          <span class="btn-icono-accion">🎮</span>
+          <span class="btn-label">JUGAR</span>
+        </button>
+        <button class="btn-accion btn-accion-lustrar" id="btn-lustrar" aria-label="Lustrar al Guaytambo">
+          <span class="btn-icono-accion">✨</span>
+          <span class="btn-label">LUSTRAR</span>
+        </button>
+        <button class="btn-accion btn-accion-limpiar" id="btn-limpiar" aria-label="Limpiar al Guaytambo">
+          <span class="btn-icono-accion">🧼</span>
+          <span class="btn-label">LIMPIAR</span>
+        </button>
+      </div>
+
+      <!-- SECCION MINGA -->
+      <div id="seccion-minga" class="seccion-minga" hidden aria-live="polite">
+        <div class="minga-alerta">
+          <div class="minga-indicador" aria-hidden="true"></div>
+          <div class="minga-texto">
+            <strong>ESTADO PASMADO CRÍTICO</strong>
+            <p>La ceniza de la Mama Tungurahua ha caído. Convoca la Minga Comunitaria para devolver la vida al Guaytambo.</p>
+          </div>
+        </div>
+        <div class="minga-progreso-wrap">
+          <div class="minga-barra-bg" role="progressbar" aria-label="Progreso de la Minga">
+            <div id="minga-barra" class="minga-barra-fill" style="width:0%"></div>
+          </div>
+          <span id="minga-contador" class="minga-contador">0 / 10</span>
+        </div>
+        <button class="btn-minga" id="btn-minga" aria-label="Minga Comunitaria — presiona 10 veces">
+          MINGA COMUNITARIA
+        </button>
+      </div>
+    </section>
+
+    <footer class="game-footer">
+      <p>Ambato &middot; Tungurahua &middot; Ecuador &middot; v2.1</p>
+    </footer>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
